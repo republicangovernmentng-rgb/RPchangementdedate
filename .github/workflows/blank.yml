@@ -1,0 +1,71 @@
+from datetime import datetime, timedelta
+
+# CONFIGURATION
+BASE_IRL = datetime(2026, 3, 30, 0, 0)   # 30 mars 2026 00:00
+BASE_RP = datetime(2027, 1, 1, 0, 0)     # 1 janvier 2027 00:00
+
+IRL_YEAR_DAYS = 14
+RP_YEAR_DAYS = 365
+
+SPEED = RP_YEAR_DAYS / IRL_YEAR_DAYS
+
+
+def irl_to_rp(date_irl):
+    delta = date_irl - BASE_IRL
+    rp_days = delta.total_seconds() / 86400 * SPEED
+    date_rp = BASE_RP + timedelta(days=rp_days)
+    return date_rp
+
+
+def rp_to_irl(date_rp):
+    delta = date_rp - BASE_RP
+    irl_days = delta.total_seconds() / 86400 / SPEED
+    date_irl = BASE_IRL + timedelta(days=irl_days)
+    return date_irl
+
+
+def maintenant_rp():
+    now = datetime.now()
+    return irl_to_rp(now)
+
+
+def menu():
+    while True:
+
+        print("\n=== Calculateur Temps RP ===")
+        print("1 - Convertir IRL → RP")
+        print("2 - Convertir RP → IRL")
+        print("3 - Date RP actuelle")
+        print("4 - Quitter")
+
+        choix = input("> ")
+
+        if choix == "1":
+
+            date_str = input("Entrer date IRL (YYYY-MM-DD HH:MM) : ")
+            date = datetime.strptime(date_str, "%Y-%m-%d %H:%M")
+
+            result = irl_to_rp(date)
+
+            print("Date RP :", result)
+
+        elif choix == "2":
+
+            date_str = input("Entrer date RP (YYYY-MM-DD HH:MM) : ")
+            date = datetime.strptime(date_str, "%Y-%m-%d %H:%M")
+
+            result = rp_to_irl(date)
+
+            print("Date IRL :", result)
+
+        elif choix == "3":
+
+            result = maintenant_rp()
+
+            print("Date RP actuelle :", result)
+
+        elif choix == "4":
+            break
+
+
+menu()
